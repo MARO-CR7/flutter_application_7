@@ -38,10 +38,9 @@ class HomePage extends StatelessWidget {
           }
 
           return GridView.builder(
+            padding: const EdgeInsets.all(8),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              crossAxisSpacing: 5,
-              mainAxisSpacing: 5,
             ),
             itemBuilder: (context, index) {
               return ProductItem(product: products[index]);

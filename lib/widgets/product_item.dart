@@ -15,23 +15,37 @@ class ProductItem extends StatelessWidget {
       elevation: 5,
       color: Colors.white,
       child: Column(
-        crossAxisAlignment: .start,
+        crossAxisAlignment: .center,
+        mainAxisAlignment: .center,
         children: [
           ClipRRect(
-            child: Image.network(product.image, width: double.infinity,height: 95,),
+            child: Image.network(
+              product.image,
+              width: double.infinity,
+              height: 95,
+            ),
           ),
           Text(product.name),
           Text(product.description),
           Row(
+            mainAxisAlignment: .center,
+            crossAxisAlignment: .center,
             children: [
-              Text("${product.price}", style: TextStyle(
-                fontWeight: .bold
-              ),),
+              Text("${product.price}", style: TextStyle(fontWeight: .bold)),
 
-              FilledButton.icon(onPressed: ()async{
-                await provider.addCartProvider(productId: product.id, quantity: 1);
-              },icon: Icon(Icons.add_shopping_cart),
-              label: Text("Add"),)
+              Padding(
+                padding: const EdgeInsets.all(50),
+                child: FilledButton.icon(
+                  onPressed: () async {
+                    await provider.addCartProvider(
+                      productId: product.id,
+                      quantity: 1,
+                    );
+                  },
+                  icon: Icon(Icons.add_shopping_cart),
+                  label: Text("Add"),
+                ),
+              ),
             ],
           ),
         ],

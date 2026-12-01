@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_7/providers/auth_provider.dart';
 import 'package:flutter_application_7/providers/cart_provider.dart';
 import 'package:flutter_application_7/providers/product_provider.dart';
+import 'package:flutter_application_7/screens/home_page.dart';
 import 'package:flutter_application_7/screens/signup_page.dart';
 import 'package:provider/provider.dart';
 
@@ -25,7 +26,7 @@ class MyApp extends StatelessWidget {
         title: 'Flutter Demo',
         theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple),
         ),
-        home: SignupPage(),
+        home: HomePage(),
       ),
     );
   }

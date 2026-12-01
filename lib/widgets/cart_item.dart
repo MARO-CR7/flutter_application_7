@@ -16,11 +16,12 @@ class CartItem extends StatelessWidget {
       child: ListTile(
         leading: ClipRRect(child: Image.network(cart.image)),
         title: Text(cart.name),
-        subtitle: Text("${cart.price}"),
+        subtitle: Text("${cart.price * cart.quantity}"),
         trailing: Row(
           mainAxisSize: .min,
           children: [
             Container(
+              alignment: .center,
               child: Row(
                 mainAxisSize: .min,
                 children: [
@@ -31,7 +32,7 @@ class CartItem extends StatelessWidget {
                           quantity: cart.quantity + 1,
                         );
                     },
-                    icon: Icon(Icons.remove),
+                    icon: Icon(Icons.add),
                   ),
               Text("${cart.quantity}"),
               IconButton(
@@ -39,11 +40,11 @@ class CartItem extends StatelessWidget {
                       if (cart.quantity > 1) {
                         context.read<CartProvider>().updateCartProvider(
                           id: cart.id,
-                          quantity: cart.quantity - 1,
+                          quantity: cart.quantity - 1
                         );
                       }
                     },
-                    icon: Icon(Icons.add),
+                    icon: Icon(Icons.remove),
                   ),
                 ],
               ),
