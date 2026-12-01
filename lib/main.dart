@@ -3,7 +3,7 @@ import 'package:flutter_application_7/providers/auth_provider.dart';
 import 'package:flutter_application_7/providers/cart_provider.dart';
 import 'package:flutter_application_7/providers/product_provider.dart';
 import 'package:flutter_application_7/screens/home_page.dart';
-
+import 'package:flutter_application_7/screens/cart_page.dart';
 import 'package:provider/provider.dart';
 
 void main() {
